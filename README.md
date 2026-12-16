@@ -125,12 +125,3 @@ curl -X POST "http://<IP_TECHNITIUM>:5380/api/apps/config/set?token=<TU_API_TOKE
    * Entra en **Apps** → **CloudflareEvade** → **Config**, añade esa IP dentro de `"staticBlockedIps": [ "<IP_COPIADA>" ]` y pulsa **Save**.
    * Vuelve a resolver `cloudflare.com` en **DNS Client** contra `127.0.0.1`.
    * **Resultado esperado:** La IP bloqueada desaparece y es sustituida al vuelo por su IP vecina limpia con `TTL` de `30`. Al terminar la prueba, vacía `"staticBlockedIps": []` y guarda.
-
----
-
-## 7. Consideraciones en redes con IPv6 (UniFi / Doble pila)
-
-* **Technitium no necesita IPv6 para reescribir `AAAA`:** Puede recibir consultas por IPv4, resolver los registros `AAAA` y devolver la IPv6 limpia por IPv4. Si tu servidor no tiene salida a internet por IPv6, mantén desmarcada la opción **Prefer IPv6** en **Settings** → **General** de Technitium.
-* **Evitar fugas DNS por IPv6 en el router:** Si tus clientes tienen IPv6 activo y tu router (por ejemplo, UniFi) anuncia los DNS IPv6 de tu operadora por *RA/RDNSS*, los dispositivos se saltarán Technitium. Para evitarlo:
-  * **Opción recomendada:** Asigna una dirección IPv6 privada fija (**ULA**, ej. `fd10:20:30:10::53`) a Technitium en su VLAN y configúrala manualmente en **Settings** → **Networks** → *(tu red)* → **IPv6** → **Advanced (Manual)** → **DNS Server**.
-  * **Alternativa sin IPv6 en Unraid:** Desactiva IPv6 en las VLANs de clientes (**IPv6 Interface Type: None**) para garantizar que el 100 % del tráfico DNS pase por la IPv4 de Technitium.
