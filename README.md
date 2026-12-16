@@ -107,3 +107,14 @@ curl -X POST "http://<IP_TECHNITIUM>:5380/api/apps/config/set?token=<TU_API_TOKE
    * Entra en **Apps** → **CloudflareEvade** → **Config**, añade esa IP dentro de `"staticBlockedIps": [ "<IP_COPIADA>" ]` y pulsa **Save**.
    * Vuelve a resolver `cloudflare.com` en **DNS Client** contra `127.0.0.1`.
    * **Resultado esperado:** La IP bloqueada desaparece y es sustituida al vuelo por su IP vecina limpia con `TTL` de `30`. Al terminar la prueba, vacía `"staticBlockedIps": []` y guarda.
+
+---
+
+## 7. Apoyo al proyecto
+
+Si te resulta útil **CloudflareEvade**, puedes apoyar su desarrollo como patrocinador en GitHub:
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=github&logoColor=white)](https://github.com/sponsors/informaticasoledad)
+
+* Página de patrocinador: https://github.com/sponsors/informaticasoledad
+* Pago directo: https://github.com/sponsors/informaticasoledad
