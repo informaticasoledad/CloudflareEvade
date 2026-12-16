@@ -66,24 +66,6 @@ unzip -l CloudflareEvadeApp.zip
 
 Puedes editar estos parámetros en cualquier momento desde **Apps** → **CloudflareEvade** → **Config** y pulsar **Save** (se aplican al instante sin reiniciar el servidor DNS).
 
-```json
-{
-  "enableEvade": true,
-  "enableIpv6Evade": true,
-  "capTtlOnlyWhenBlocked": true,
-  "blocklistUrl": "https://hayahora.futbol/estado/blocked-digi.txt",
-  "blocklistIpv6Url": "",
-  "staticBlockedIps": [
-  ],
-  "cloudflareIpv4Url": "https://www.cloudflare.com/ips-v4",
-  "cloudflareIpv6Url": "https://www.cloudflare.com/ips-v6",
-  "refreshIntervalSeconds": 30,
-  "rewriteTtl": 30,
-  "stripHttpsOnBlock": true,
-  "redirects": {
-  }
-}
-```
 
 ### Referencia de parámetros
 
@@ -92,7 +74,7 @@ Puedes editar estos parámetros en cualquier momento desde **Apps** → **Cloudf
 | `enableEvade` | `bool` | Activa (`true`) o desactiva (`false`) el procesado completo de la App. |
 | `enableIpv6Evade` | `bool` | Activa o desactiva la reescritura de registros `AAAA` y `ipv6hint`. |
 | `capTtlOnlyWhenBlocked` | `bool` | En `true`, solo recorta el TTL a `rewriteTtl` cuando hay al menos 1 IP bloqueada activa. En `false`, recorta el TTL de Cloudflare siempre. |
-| `blocklistUrl` | `string` | URL principal de IPs bloqueadas (admite IPv4, IPv6 y CIDR IPv6). Ejemplos de `hayahora.futbol`: `blocked-digi.txt`, `blocked-movistar.txt`, `blocked-vodafone.txt`, `blocked-orange.txt`, `blocked-masmovil.txt` o `blocked-any.txt`. |
+| `blocklistUrl` | `string` | URL principal de IPs bloqueadas (admite IPv4, IPv6 y CIDR IPv6). Ejemplos de: `blocked-digi.txt`, `blocked-movistar.txt`, `blocked-vodafone.txt`, `blocked-orange.txt`, `blocked-masmovil.txt` o `blocked-any.txt`. |
 | `blocklistIpv6Url` | `string` | URL secundaria opcional para listas dedicadas de IPv6 (por ejemplo, una sonda propia o lista comunitaria). |
 | `staticBlockedIps` | `array` | Lista manual de IPs IPv4, IPv6 o rangos IPv6 (`/64`) que siempre se considerarán bloqueados. Muy útil para pruebas o bloqueos no listados aún. |
 | `cloudflareIpv4Url` / `Ipv6Url` | `string` | URLs oficiales de Cloudflare para actualizar sus rangos *anycast* cada 24 horas. |
