@@ -2,6 +2,8 @@
 
 **CloudflareEvade** es una DNS App nativa en C# (`IDnsPostProcessor`) para **Technitium DNS Server** que intercepta al vuelo las respuestas DNS de dominios alojados en Cloudflare y sustituye automáticamente las direcciones IPv4 (`A`) e IPv6 (`AAAA`) bloqueadas por operadoras españolas por IPs vecinas limpias dentro de los rangos *anycast* oficiales de Cloudflare.
 
+🌐 **Web del proyecto:** https://solucionait.es/dns-libre
+
 ---
 
 ## 1. Qué hace el paquete
